@@ -1,6 +1,7 @@
 import User from "../models/userModel.js"
 import asyncHandler from "../middlewares/asyncHandler.js"
 import bcrypt from "bcryptjs";
+import generateToken from "../utils/createTokens.js";
 
 const createUser=asyncHandler(async (req, res)=>{
     // res.send('hellooo');
@@ -19,6 +20,8 @@ const createUser=asyncHandler(async (req, res)=>{
     const newUser=new User({username, email, password:hashedPassword});
     try {
         await newUser.save();
+        generateToken(res, newUser._id)
+
         res.status(201).json({
             _id:newUser._id,
             username:newUser.username,
