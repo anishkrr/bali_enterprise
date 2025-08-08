@@ -5,7 +5,8 @@ import {
     logoutCurrentUser,
     getAllUsers,
     getCurrentUserProfile,
-    updateCurrentUserProfile
+    updateCurrentUserProfile,
+    deleteUserById
 } from "../controllers/userController.js";
 import { authenticate, authorizeAdmin } from "../middlewares/authMiddleware.js";
 
@@ -16,5 +17,8 @@ router.post("/auth", loginUser);
 router.post("/logout", logoutCurrentUser);
 
 router.route("/profile").get(authenticate, getCurrentUserProfile).put(authenticate, updateCurrentUserProfile);
+
+// admin routes
+router.route("/:id").delete(authenticate, authorizeAdmin, deleteUserById);
 
 export default router;
