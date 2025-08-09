@@ -1,11 +1,20 @@
+import {Outlet} from 'react-router-dom';
+import Navigation from './pages/Auth/navigation.jsx';
+import {ToastContainer} from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+// import "react-toastify/dist/React"
 
 function App() {
 
   return (
-    <h1 class="text-3xl font-bold underline">
-      Hello world!<br></br>
-      hehe
-    </h1>
+    <>
+    <ToastContainer />
+    <Navigation />
+    <main className="py-3">
+      <Outlet/>
+    </main>
+
+    </>
   )
 }
 
