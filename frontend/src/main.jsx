@@ -16,17 +16,24 @@ import Login from './pages/Auth/Login.jsx'
 import Register from './pages/Auth/Register.jsx'
 import Profile from './pages/User/Profile.jsx'
 
+import AdminRouts from './pages/Admin/AdminRouts.jsx'
+import UserList from './pages/Admin/UserList.jsx'
+
 const router = createBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<App />}>
-      
-      <Route path="" element={<PrivateRoyte />}>
-        <Route path='/profile' element={<Profile />} />
-      </Route>
-
 
       <Route path='/login' element={<Login />}></Route>
       <Route path='/register' element={<Register />}></Route>
+
+      <Route path="" element={<PrivateRoyte />}>
+        <Route path='/profile' element={<Profile />} />
+      </Route>
+      {/* Admin Routes */}
+      <Route path='/admin' element={<AdminRouts />}>
+      <Route path='userlist' element={<UserList />}/>
+      </Route>
+
     </Route>
   )
 )
